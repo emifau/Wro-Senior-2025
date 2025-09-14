@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+header { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:#1f2329; color:#fff; }
+header h1 { font-size:18px; margin:0; }
+header .actions { display:flex; align-items:center; gap:8px; }
+header button { padding:6px 10px; border:1px solid #444; background:#2b3037; color:#fff; border-radius:6px; cursor:pointer; }
+header button:hover { background:#343a42; }
+header .hint { color:#9aa1aa; font-size:12px; margin-left:8px; }
+
+main { height: calc(100% - 54px); display:flex; }
+#editor-container { display:flex; width:100%; height:100%; position:relative; }
+#workspace { flex: 1 1 auto; height: 100%; min-width: 200px; }
+#divider { width: 6px; cursor: col-resize; background: #22262d; border-left:1px solid #323842; border-right:1px solid #0b0d12; }
+#divider:hover { background: #2b3037; }
+#code-pane { width: 32%; max-width: 70vw; min-width: 260px; background:#0f1115; color:#d7dae0; border-left:1px solid #2a2e34; padding:0 0 8px 0; overflow:auto; display:flex; flex-direction:column; }
+#code-pane .code-pane-header { display:flex; align-items:center; justify-content:space-between; padding:8px 10px; position:sticky; top:0; background:#0f1115; border-bottom:1px solid #2a2e34; }
+#code-pane h3 { margin:0; font-weight:600; color:#aab2bd; }
+#code-pane .code-actions { display:flex; gap:8px; }
+#code-pane .code-actions button { padding:6px 10px; border:1px solid #444; background:#1b1f24; color:#fff; border-radius:6px; cursor:pointer; }
+#code-pane .code-actions button:hover { background:#232830; }
+#code { white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+
+/* Make Blockly fill container */
+.blocklyDiv { height: 100%; width: 100%; }
+
+.dragging, .dragging * { cursor: col-resize !important; user-select: none; }

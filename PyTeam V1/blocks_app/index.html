@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor por Bloques – EV3/Pybricks</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Blockly local (offline) -->
+  <script src="vendor/blockly/blockly_compressed.js"></script>
+  <script src="vendor/blockly/blocks_compressed.js"></script>
+  <script src="vendor/blockly/python_compressed.js"></script>
+  <script src="vendor/blockly/msg/es.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Editor por Bloques</h1>
+    <div class="actions">
+      <button id="btn-generate">Generar Python</button>
+      <button id="btn-copy">Copiar</button>
+      <button id="btn-download">Descargar</button>
+      <span class="hint">Arrastra bloques al lienzo, luego genera el código.</span>
+    </div>
+  </header>
+  <main>
+    <section id="workspace"></section>
+    <aside id="code-pane">
+      <h3>Código Python (Pybricks)</h3>
+      <pre id="code"></pre>
+    </aside>
+  </main>
+
+  <!-- Toolbox (categorías) -->
+  <xml xmlns="https://developers.google.com/blockly/xml" id="toolbox" style="display:none">
+    <category name="Movimiento" colour="#5C81A6">
+      <block type="ev3_init_recommended"></block>
+      <block type="ev3_calibrate_gyro"></block>
+      <block type="ev3_go_straight">
+        <field name="MM">300</field>
+        <field name="SPEED">50</field>
+      </block>
+      <block type="ev3_turn_to_dir">
+        <field name="DIR">EAST</field>
+        <field name="POWER">70</field>
+      </block>
+      <block type="ev3_turn_by">
+        <field name="DEG">90</field>
+        <field name="POWER">70</field>
+      </block>
+      <block type="ev3_follow_line_right">
+        <field name="MM">500</field>
+        <field name="BASE">60</field>
+      </block>
+    </category>
+
+    <category name="Sensores" colour="#A65C81">
+      <block type="ev3_drive_until_color_both">
+        <field name="LEFT">azul</field>
+        <field name="RIGHT">azul</field>
+        <field name="POWER">35</field>
+        <field name="STABLE">100</field>
+      </block>
+      <block type="ev3_wait_ms">
+        <field name="MS">300</field>
+      </block>
+    </category>
+
+    <category name="Manipuladores" colour="#5CA65C">
+      <block type="ev3_garra_subir">
+        <field name="MODE">grados</field>
+        <field name="AMOUNT">400</field>
+        <field name="VEL">80</field>
+        <field name="LOCK">FALSE</field>
+      </block>
+      <block type="ev3_garra_bajar">
+        <field name="MODE">grados</field>
+        <field name="AMOUNT">400</field>
+        <field name="VEL">80</field>
+        <field name="LOCK">FALSE</field>
+      </block>
+      <block type="ev3_grip_girar">
+        <field name="MODE">grados</field>
+        <field name="AMOUNT">90</field>
+        <field name="VEL">60</field>
+        <field name="LOCK">FALSE</field>
+      </block>
+    </category>
+
+    <category name="Control" colour="#CC9900">
+      <block type="controls_repeat_ext">
+        <value name="TIMES"><shadow type="math_number"><field name="NUM">3</field></shadow></value>
+      </block>
+      <block type="controls_if"></block>
+    </category>
+
+    <sep></sep>
+    <category name="Lógica" colour="#5C68A6">
+      <block type="logic_compare"></block>
+      <block type="logic_operation"></block>
+      <block type="logic_boolean"></block>
+    </category>
+    <category name="Matemáticas" colour="#5CA699">
+      <block type="math_number"></block>
+      <block type="math_arithmetic"></block>
+    </category>
+    <category name="Texto" colour="#9A5CA6">
+      <block type="text"></block>
+      <block type="text_join"></block>
+    </category>
+    <category name="Variables" custom="VARIABLE"></category>
+    <category name="Funciones" custom="PROCEDURE"></category>
+  </xml>
+
+  <script src="custom_blocks.js"></script>
+  <script src="custom_generators.js"></script>
+  <script src="app.js"></script>
+</body>
+<!--
+  Nota:
+  - Este editor genera Python que llama a funciones de robot_functions.py.
+  - Abre este archivo en tu navegador (doble clic) y copia/descarga el código.
+-->
+</html>
